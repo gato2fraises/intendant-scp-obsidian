@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — SCP Ticket Bot</title>
+  <meta name="description" content="Privacy Policy for SCP Ticket Bot" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.55; max-width: 900px; margin: 40px auto; padding: 0 16px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; }
+    .muted { color: #555; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 6px; }
+    section { margin: 22px 0; }
+    footer { margin-top: 36px; font-size: 0.95rem; color: #555; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Privacy Policy</h1>
+    <p class="muted">
+      Application: <strong>SCP Ticket Bot</strong><br />
+      Effective date: <strong>2026-01-22</strong>
+    </p>
+  </header>
+
+  <section>
+    <h2>1. Overview</h2>
+    <p>
+      This Privacy Policy explains what data <strong>SCP Ticket Bot</strong> (the “Bot”) processes and why.
+      The Bot is designed to operate within Discord servers to manage support tickets.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Data the Bot Processes</h2>
+    <p>The Bot may process the following data strictly to function:</p>
+    <ul>
+      <li><strong>Discord user IDs</strong> (e.g., ticket author) and <strong>server IDs</strong> (guild IDs).</li>
+      <li><strong>Channel IDs</strong> and basic ticket metadata (e.g., ticket channel reference).</li>
+      <li><strong>Message content inside ticket channels</strong> (used to categorize the request and notify the correct staff role).</li>
+    </ul>
+    <p class="muted">
+      The Bot does not require or request real-world personal identifiers (name, address, phone, etc.).
+    </p>
+  </section>
+
+  <section>
+    <h2>3. How the Data Is Used</h2>
+    <ul>
+      <li>Create and manage ticket channels.</li>
+      <li>Route tickets by analyzing the initial ticket reason.</li>
+      <li>Notify relevant roles (e.g., dev/mod/admin) and assist staff workflows.</li>
+      <li>Prevent abuse (e.g., limiting one open ticket per user, rate-limiting interactions).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Data Storage & Retention</h2>
+    <p>
+      The Bot is designed to minimize storage. Typically, it keeps short-lived references (e.g., user ID ↔ ticket channel ID)
+      to prevent duplicate tickets and to manage ticket lifecycle.
+    </p>
+    <p>
+      Ticket messages remain in Discord as part of your server’s content and are subject to Discord’s own data handling.
+      If the Bot stores any additional data (optional features), retention rules will be documented in the repository.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Sharing & Third Parties</h2>
+    <p>
+      The Bot does <strong>not</strong> sell data and does <strong>not</strong> share data with third parties for marketing.
+      Data is only processed to provide the Bot’s functionality within Discord.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Security</h2>
+    <p>
+      Reasonable measures are taken to protect configuration secrets (e.g., bot token) and to restrict access to ticket channels
+      via Discord permissions. However, no method of transmission or storage is 100% secure.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. Your Choices</h2>
+    <ul>
+      <li>You can remove the Bot from your server at any time to stop further processing.</li>
+      <li>Server administrators can delete ticket channels/messages as needed from Discord.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Contact</h2>
+    <p>
+      For privacy questions, contact the maintainer via the repository or support method provided on the project page.
+    </p>
+  </section>
+
+  <footer>
+    <p class="muted">
+      Note: This page is a general template for a Discord utility bot and does not constitute legal advice.
+    </p>
+  </footer>
+</body>
+</html>

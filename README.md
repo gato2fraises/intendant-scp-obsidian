@@ -138,3 +138,4 @@ Dans le portail développeur Discord, activez :
 
 ISC
 # intendant-scp-obsidian
+# intendant-scp-obsidian
