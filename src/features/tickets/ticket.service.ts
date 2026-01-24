@@ -155,13 +155,6 @@ export class TicketService {
     result: ClassificationResult
   ): Promise<void> {
     const categoryInfo = CATEGORY_INFO[result.category];
-    const roleId = getRoleIdForCategory(result.category, {
-      dev: config.ROLE_DEV_ID,
-      mod: config.ROLE_MOD_ID,
-      admin: config.ROLE_ADMIN_ID,
-      support: config.ROLE_SUPPORT_ID || undefined,
-    });
-
     const embed = new EmbedBuilder()
       .setColor(Colors.Green)
       .setTitle(`${categoryInfo.emoji} Ticket catégorisé`)
@@ -174,7 +167,18 @@ export class TicketService {
       )
       .setTimestamp();
 
-    // Construire le message avec le ping du rôle
+    // Mapping des rôles étendus
+    const roleId = getRoleIdForCategory(result.category, {
+      dev: config.ROLE_DEV_ID,
+      mod: config.ROLE_MOD_ID,
+      admin: config.ROLE_ADMIN_ID,
+      responsableDev: config.ROLE_RESPONSABLE_DEV_ID,
+      responsableAnimation: config.ROLE_RESPONSABLE_ANIMATION_ID,
+      responsableRoleplay: config.ROLE_RESPONSABLE_ROLEPLAY_ID,
+      responsableStaff: config.ROLE_RESPONSABLE_STAFF_ID,
+      support: config.ROLE_SUPPORT_ID || undefined,
+    });
+
     const content = roleId 
       ? `${roleMention(roleId)} Un nouveau ticket nécessite votre attention !`
       : '⚠️ Aucun rôle spécifique assigné - un membre du staff prendra en charge ce ticket.';

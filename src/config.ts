@@ -15,6 +15,10 @@ const envSchema = z.object({
   ROLE_MOD_ID: z.string().min(1, 'ROLE_MOD_ID is required'),
   ROLE_ADMIN_ID: z.string().min(1, 'ROLE_ADMIN_ID is required'),
   ROLE_SUPPORT_ID: z.string().optional().default(''),
+  ROLE_RESPONSABLE_DEV_ID: z.string().optional().default(''),
+  ROLE_RESPONSABLE_ANIMATION_ID: z.string().optional().default(''),
+  ROLE_RESPONSABLE_ROLEPLAY_ID: z.string().optional().default(''),
+  ROLE_RESPONSABLE_STAFF_ID: z.string().optional().default(''),
 });
 
 /**
