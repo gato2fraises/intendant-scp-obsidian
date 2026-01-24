@@ -87,7 +87,7 @@ export const CATEGORY_KEYWORDS: Record<TicketCategory, string[]> = {
 /**
  * Labels et descriptions pour chaque catégorie
  */
-export const CATEGORY_INFO: Record<TicketCategory, { label: string; emoji: string; description: string }> = {
+export const CATEGORY_INFO: Record<string, { label: string; emoji: string; description: string }> = {
   [TicketCategory.BUG]: {
     label: 'Bug / Problème technique',
     emoji: '🐛',
@@ -107,6 +107,21 @@ export const CATEGORY_INFO: Record<TicketCategory, { label: string; emoji: strin
     label: 'Autre',
     emoji: '❓',
     description: 'Autre demande ou question',
+  },
+  DEV: {
+    label: 'Recrutement Développeur',
+    emoji: '💻',
+    description: 'Candidature ou question pour le pôle développement',
+  },
+  RP_ANIMATION: {
+    label: 'Roleplay / Animation',
+    emoji: '🎭',
+    description: 'Candidature ou question pour le pôle animation ou RP',
+  },
+  STAFF: {
+    label: 'Recrutement Staff',
+    emoji: '📝',
+    description: 'Candidature ou question pour le staff général',
   },
 };
 
