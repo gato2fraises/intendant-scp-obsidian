@@ -116,10 +116,17 @@ export async function safeReply(
   ephemeral = true
 ): Promise<boolean> {
   try {
-    const options: InteractionReplyOptions = typeof content === 'string'
-      ? { content, ephemeral }
-      : { ...content, ephemeral: content.ephemeral ?? ephemeral };
-
+    let options: InteractionReplyOptions;
+    if (typeof content === 'string') {
+      options = { content };
+    } else {
+      options = { ...content };
+    }
+    // Remplace l'option deprecated 'ephemeral' par le flag 64 si demandé
+    if (ephemeral || (typeof content !== 'string' && content.ephemeral)) {
+      options.flags = 64;
+      delete (options as any).ephemeral;
+    }
     if (interaction.replied || interaction.deferred) {
       await interaction.followUp(options);
     } else {
@@ -141,7 +148,9 @@ export async function safeDeferReply(
 ): Promise<boolean> {
   try {
     if (!interaction.replied && !interaction.deferred) {
-      await interaction.deferReply({ ephemeral });
+      // Pour deferReply, il faut utiliser { ephemeral: true } (flag non supporté ici)
+      const options = ephemeral ? { ephemeral: true } : {};
+      await interaction.deferReply(options);
     }
     return true;
   } catch (error) {
