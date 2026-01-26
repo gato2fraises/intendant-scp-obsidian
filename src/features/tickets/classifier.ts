@@ -9,6 +9,7 @@ export enum ExtendedTicketCategory {
   DEV = 'DEV',
   RP_ANIMATION = 'RP_ANIMATION',
   STAFF = 'STAFF',
+  PARTENARIAT_PUB = 'PARTENARIAT_PUB',
   OTHER = 'OTHER',
 }
 
@@ -43,6 +44,14 @@ export const EXTENDED_CATEGORY_KEYWORDS: Record<ExtendedTicketCategory, string[]
     'postuler staff',
     'staff',
     'responsable staff',
+  ],
+  [ExtendedTicketCategory.PARTENARIAT_PUB]: [
+    'pub',
+    'partenariat',
+    'partenaire',
+    'partnership',
+    'partnerships',
+    'partenaire',
   ],
   [ExtendedTicketCategory.OTHER]: [],
 };

@@ -167,21 +167,28 @@ export class TicketService {
       )
       .setTimestamp();
 
-    // Mapping des rôles étendus
-    const roleId = getRoleIdForCategory(result.category, {
-      dev: config.ROLE_DEV_ID,
-      mod: config.ROLE_MOD_ID,
-      admin: config.ROLE_ADMIN_ID,
-      responsableDev: config.ROLE_RESPONSABLE_DEV_ID,
-      responsableAnimation: config.ROLE_RESPONSABLE_ANIMATION_ID,
-      responsableRoleplay: config.ROLE_RESPONSABLE_ROLEPLAY_ID,
-      responsableStaff: config.ROLE_RESPONSABLE_STAFF_ID,
-      support: config.ROLE_SUPPORT_ID || undefined,
-    });
 
-    const content = roleId 
-      ? `${roleMention(roleId)} Un nouveau ticket nécessite votre attention !`
-      : '⚠️ Aucun rôle spécifique assigné - un membre du staff prendra en charge ce ticket.';
+    // Ping spécial pour pub/partenariat
+    let content: string;
+    // Correction du typage pour PARTENARIAT_PUB
+    const { ExtendedTicketCategory } = require('./classifier');
+    if (result.category === ExtendedTicketCategory.PARTENARIAT_PUB) {
+      content = `${roleMention(require('../../constants').ROLE_PUB_PARTENARIAT_ID)} Un nouveau ticket pub/partenariat nécessite votre attention !`;
+    } else {
+      const roleId = getRoleIdForCategory(result.category, {
+        dev: config.ROLE_DEV_ID,
+        mod: config.ROLE_MOD_ID,
+        admin: config.ROLE_ADMIN_ID,
+        responsableDev: config.ROLE_RESPONSABLE_DEV_ID,
+        responsableAnimation: config.ROLE_RESPONSABLE_ANIMATION_ID,
+        responsableRoleplay: config.ROLE_RESPONSABLE_ROLEPLAY_ID,
+        responsableStaff: config.ROLE_RESPONSABLE_STAFF_ID,
+        support: config.ROLE_SUPPORT_ID || undefined,
+      });
+      content = roleId 
+        ? `${roleMention(roleId)} Un nouveau ticket nécessite votre attention !`
+        : '⚠️ Aucun rôle spécifique assigné - un membre du staff prendra en charge ce ticket.';
+    }
 
     await safeSend(channel, {
       content,

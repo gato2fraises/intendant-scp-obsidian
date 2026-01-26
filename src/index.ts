@@ -1,6 +1,8 @@
 import { Client, GatewayIntentBits, Partials } from 'discord.js';
 import { config } from './config';
 import { handleReady } from './events/ready';
+import { sendReglementMessage } from './events/reglementMessage';
+import { setupReglementReactionListener } from './events/reglementReaction';
 import { handleInteractionCreate } from './events/interactionCreate';
 import { handleMessageCreate } from './events/messageCreate';
 
@@ -27,6 +29,8 @@ async function main(): Promise<void> {
   // Enregistrer les handlers d'événements
   client.once('ready', (readyClient) => {
     handleReady(readyClient);
+    sendReglementMessage(readyClient);
+    setupReglementReactionListener(readyClient);
   });
 
   client.on('interactionCreate', handleInteractionCreate);

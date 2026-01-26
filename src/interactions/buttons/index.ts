@@ -2,6 +2,7 @@ import { ButtonInteraction } from 'discord.js';
 import { ButtonIds } from '../../constants';
 import { handleOpenTicket } from './openTicket';
 import { handleCloseTicket, handleConfirmClose, handleCancelClose } from './closeTicket';
+import { handleAcceptRules } from './acceptRules';
 
 /**
  * Type pour les handlers de boutons
@@ -16,6 +17,7 @@ const buttonHandlers: Record<string, ButtonHandler> = {
   [ButtonIds.CLOSE_TICKET]: handleCloseTicket,
   [ButtonIds.CONFIRM_CLOSE]: handleConfirmClose,
   [ButtonIds.CANCEL_CLOSE]: handleCancelClose,
+  [ButtonIds.ACCEPT_RULES]: handleAcceptRules,
 };
 
 /**

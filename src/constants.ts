@@ -1,4 +1,8 @@
 /**
+ * ID du rôle à ping pour les tickets pub/partenariat
+ */
+export const ROLE_PUB_PARTENARIAT_ID = '1462883704761352192';
+/**
  * Catégories de tickets disponibles
  */
 export enum TicketCategory {
@@ -88,6 +92,11 @@ export const CATEGORY_KEYWORDS: Record<TicketCategory, string[]> = {
  * Labels et descriptions pour chaque catégorie
  */
 export const CATEGORY_INFO: Record<string, { label: string; emoji: string; description: string }> = {
+    PARTENARIAT_PUB: {
+      label: 'Pub / Partenariat',
+      emoji: '🤝',
+      description: 'Demande de publicité ou de partenariat',
+    },
   [TicketCategory.BUG]: {
     label: 'Bug / Problème technique',
     emoji: '🐛',
@@ -133,6 +142,7 @@ export const ButtonIds = {
   CLOSE_TICKET: 'close_ticket',
   CONFIRM_CLOSE: 'confirm_close_ticket',
   CANCEL_CLOSE: 'cancel_close_ticket',
+  ACCEPT_RULES: 'accept_rules',
 } as const;
 
 /**
